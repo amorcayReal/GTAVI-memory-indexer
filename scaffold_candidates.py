@@ -65,8 +65,8 @@ def main(argv=None):
     parser.add_argument("--offset", type=int, default=0)
     args = parser.parse_args(argv)
 
-    if not (1 <= args.limit <= 100):
-        print("error: --limit must be between 1 and 100", file=sys.stderr)
+    if not (1 <= args.limit <= 10000):
+        print("error: --limit must be between 1 and 10000", file=sys.stderr)
         return 1
 
     try:
