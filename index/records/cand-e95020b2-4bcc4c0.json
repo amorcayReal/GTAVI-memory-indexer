@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "cand-e95020b2-4bcc4c0",
+  "kind": "candidate",
+  "title": "Candidate FUN_144bcc4c0",
+  "summary": "Candidate identified from a local REA inventory. Analysis is pending; replace this summary with observed behavior and distinguish observations from interpretations.",
+  "status": "pending",
+  "contributors": [
+    "your-handle"
+  ],
+  "evidence": [
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x4bcc4c0",
+      "method": "rea",
+      "note": "Identified from REA inventory; analysis pending."
+    }
+  ],
+  "related_ids": []
+}
