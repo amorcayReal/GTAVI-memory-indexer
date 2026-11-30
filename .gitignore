@@ -41,6 +41,10 @@ env/
 *.sqlite3-shm
 *.sqlite3-journal
 
-# Keep index/records JSON versionable
-!index/*.json
-!records/*.json
+# Local diagnostics and Windows artifacts
+*.log
+*.log.err
+*.dmp
+*.exe
+*.dll
+*.pdb

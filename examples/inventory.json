@@ -1,0 +1,31 @@
+{
+  "overview": {
+    "operation": "binary_overview",
+    "subject": {
+      "digest": {
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    "normalized_result": {
+      "image_base": "0x10000000",
+      "procedure_count": 1
+    }
+  },
+  "procedures": {
+    "operation": "list_procedures",
+    "subject": {
+      "digest": {
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    "normalized_result": [
+      {
+        "address": "0x10001000",
+        "value": "synthetic_gpu_mapping",
+        "procedure": {
+          "external": false
+        }
+      }
+    ]
+  }
+}
