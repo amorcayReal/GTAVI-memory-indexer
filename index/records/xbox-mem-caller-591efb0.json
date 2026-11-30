@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "xbox-mem-caller-591efb0",
+  "kind": "function",
+  "title": "FUN_14591efb0 calls memory helper at 0x2216b60",
+  "summary": "A loop terminates before the routine calls the indexed helper.",
+  "status": "observed",
+  "contributors": [
+    "codex"
+  ],
+  "evidence": [
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x591efb0",
+      "method": "reference",
+      "note": "REA inventory function start 0x591efb0. LLVM-disassembled call at RVA 0x591f07f targets indexed memory helper RVA 0x2216b60. Argument and return behavior require review."
+    },
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x591efb0",
+      "method": "reference",
+      "note": "The conditional back edge before 0x591f07f exits its loop before the direct call to RVA 0x2216b60."
+    }
+  ],
+  "related_ids": [
+    "xbox-mem-caller-2216b60"
+  ]
+}

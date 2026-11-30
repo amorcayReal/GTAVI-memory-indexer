@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "xbox-mem-caller-5b5cf70",
+  "kind": "function",
+  "title": "FUN_145b5cf70 calls memory helper at 0x16cbe00",
+  "summary": "The function calls the indexed helper with RSI as RCX and a fixed R8D value of 0x530. It clears the field at offset 0x20 of that pointer before the call, then stores the pointer to a global.",
+  "status": "observed",
+  "contributors": [
+    "codex"
+  ],
+  "evidence": [
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x5b5cf70",
+      "method": "reference",
+      "note": "REA inventory function start 0x5b5cf70. LLVM-disassembled call at RVA 0x5b5cfb9 targets indexed memory helper RVA 0x16cbe00. Argument and return behavior require review."
+    },
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x5b5cf70",
+      "method": "reference",
+      "note": "Near the call at 0x5b5cfb9, the disassembly sets RCX from RSI, R8D to 0x530, and writes zero at [RSI+0x20]. The next instruction stores the pointer to a global."
+    }
+  ],
+  "related_ids": [
+    "xbox-mem-caller-16cbe00"
+  ]
+}

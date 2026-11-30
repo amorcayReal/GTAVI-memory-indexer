@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "xbox-mem-caller-1e6c110",
+  "kind": "candidate",
+  "title": "FUN_141e6c110 calls XMemAllocatePhysicalPages and XMemMapPhysicalPages",
+  "summary": "Static call sites in FUN_141e6c110: XMemAllocatePhysicalPages at 0x1e6c22d; XMemMapPhysicalPages at 0x1e6c295. At RVA 0x1e6c232, a zero EAX after allocation takes a separate branch. At RVA 0x1e6c29a, a zero RAX after mapping reaches INT3 at 0x1e6c29f.",
+  "status": "in-progress",
+  "contributors": [
+    "codex"
+  ],
+  "evidence": [
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x1e6c110",
+      "method": "rea",
+      "note": "REA function start and PE unwind range 0x1e6c110–0x1e6c4c7. LLVM verified XMemAllocatePhysicalPages at 0x1e6c22d; XMemMapPhysicalPages at 0x1e6c295, including the jumps from import thunks to their IAT slots."
+    }
+  ],
+  "related_ids": []
+}

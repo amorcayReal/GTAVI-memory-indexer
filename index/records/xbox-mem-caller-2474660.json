@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "xbox-mem-caller-2474660",
+  "kind": "function",
+  "title": "FUN_142474660 calls XMemMapPhysicalPages",
+  "summary": "Static call sites in FUN_142474660: XMemMapPhysicalPages at 0x2474671. The wrapper stores its incoming RDX argument in a stack slot and maps with a count of one. A null result reaches an INT3 instruction.",
+  "status": "observed",
+  "contributors": [
+    "codex"
+  ],
+  "evidence": [
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x2474660",
+      "method": "rea",
+      "note": "REA function start and PE unwind range 0x2474660–0x2474683. LLVM verified XMemMapPhysicalPages at 0x2474671, including the jumps from import thunks to their IAT slots."
+    },
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x2474660",
+      "method": "reference",
+      "note": "0x2474664 points R8 to a stack slot, 0x2474669 stores incoming RDX there and 0x247466c sets EDX to one before the call at 0x2474671. The return check at 0x2474676 leads to INT3 at 0x2474680 for zero RAX."
+    }
+  ],
+  "related_ids": []
+}

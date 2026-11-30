@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "xbox-mem-caller-1662400",
+  "kind": "function",
+  "title": "FUN_141662400 calls memory helper at 0x1662430",
+  "summary": "The routine calls the indexed helper with ECX=0 and stores its RAX result.",
+  "status": "observed",
+  "contributors": [
+    "codex"
+  ],
+  "evidence": [
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x1662400",
+      "method": "reference",
+      "note": "REA inventory function start 0x1662400. LLVM-disassembled call at RVA 0x1662418 targets indexed memory helper RVA 0x1662430. Argument and return behavior require review."
+    },
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x1662400",
+      "method": "reference",
+      "note": "At 0x1662418, ECX is set to 0 before the call to RVA 0x1662430. A following instruction stores RAX at (%rsi)."
+    }
+  ],
+  "related_ids": [
+    "xbox-mem-caller-1662430"
+  ]
+}

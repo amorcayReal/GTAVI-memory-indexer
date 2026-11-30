@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "xbox-mem-caller-198f40",
+  "kind": "function",
+  "title": "FUN_140198f40 calls memory helper at 0x4c030",
+  "summary": "The routine computes an address from a base and an index, conditionally calls the indexed mapping helper, then executes a separate call on the resulting address.",
+  "status": "observed",
+  "contributors": [
+    "codex"
+  ],
+  "evidence": [
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x198f40",
+      "method": "reference",
+      "note": "REA inventory function start 0x198f40. LLVM-disassembled call at RVA 0x198fb2 targets indexed memory helper RVA 0x4c030. Argument and return behavior require review."
+    },
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x198f40",
+      "method": "reference",
+      "note": "0x198f97-0x198fa0 compute RSI from [RCX] and [RCX+8] times EDX. 0x198fa3 and 0x198fa8 test the base and [RCX+0x18]; either zero skips the call at 0x198fb2. 0x198fbe passes RSI to a further call."
+    }
+  ],
+  "related_ids": [
+    "xbox-mem-caller-4c030"
+  ]
+}

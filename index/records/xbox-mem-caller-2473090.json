@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "xbox-mem-caller-2473090",
+  "kind": "function",
+  "title": "FUN_142473090 calls XMemMapPhysicalPages",
+  "summary": "Static call sites in FUN_142473090: XMemMapPhysicalPages at 0x24730e9, 0x24730fb, 0x247310d, 0x247311f. Four mapping calls pass right-shifted counts and a zero R8 argument. The routine then adds those four counts and passes the sum to another call.",
+  "status": "observed",
+  "contributors": [
+    "codex"
+  ],
+  "evidence": [
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x2473090",
+      "method": "rea",
+      "note": "REA function start and PE unwind range 0x2473090–0x24731bf. LLVM verified XMemMapPhysicalPages at 0x24730e9, 0x24730fb, 0x247310d, 0x247311f, including the jumps from import thunks to their IAT slots."
+    },
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x2473090",
+      "method": "reference",
+      "note": "0x24730d6–0x24730e2 shift four inputs right by 16. The calls at 0x24730e9, 0x24730fb, 0x247310d and 0x247311f pass the shifted values in RDX and zero in R8. The additions at 0x2473124–0x247312d combine the same values. 0x2473130 copies the sum to RCX."
+    }
+  ],
+  "related_ids": []
+}

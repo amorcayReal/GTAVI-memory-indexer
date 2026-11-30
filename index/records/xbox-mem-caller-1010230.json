@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "xbox-mem-caller-1010230",
+  "kind": "function",
+  "title": "FUN_141010230 calls memory helper at 0x4c030",
+  "summary": "The routine computes an address from a nonzero base and an index. It calls the indexed mapping helper only when a second field is nonzero, passing the computed address in RDX.",
+  "status": "observed",
+  "contributors": [
+    "codex"
+  ],
+  "evidence": [
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x1010230",
+      "method": "reference",
+      "note": "REA inventory function start 0x1010230. LLVM-disassembled call at RVA 0x10102a0 targets indexed memory helper RVA 0x4c030. Argument and return behavior require review."
+    },
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x1010230",
+      "method": "reference",
+      "note": "Near 0x10102a0, RSI is loaded from [RCX] and checked for zero. It is incremented by [RCX+8] times incoming EDX. A zero [RCX+0x18] branches around the call at 0x10102a0; otherwise RDX receives RSI. The call result is not checked in the immediate path."
+    }
+  ],
+  "related_ids": [
+    "xbox-mem-caller-4c030"
+  ]
+}

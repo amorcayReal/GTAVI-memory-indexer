@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "xbox-mem-caller-5c5ff00",
+  "kind": "candidate",
+  "title": "FUN_145c5ff00 calls memory helper at 0x1e86440",
+  "summary": "Direct call at RVA 0x5c5ffc1 reaches the indexed memory helper at RVA 0x1e86440. Argument and control-flow analysis pending.",
+  "status": "pending",
+  "contributors": [
+    "codex"
+  ],
+  "evidence": [
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x5c5ff00",
+      "method": "reference",
+      "note": "REA inventory function start RVA 0x5c5ff00. Direct E8 call at RVA 0x5c5ffc1 targets indexed memory helper RVA 0x1e86440, verified against the local PE .text bytes."
+    }
+  ],
+  "related_ids": [
+    "xbox-mem-caller-1e86440"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "xbox-mem-caller-5880b00",
+  "kind": "function",
+  "title": "FUN_145880b00 calls memory helper at 0x1b7fb40",
+  "summary": "The function clears a field at offset 0x20 of a pointer, then calls the indexed helper with that pointer in RCX and 0x4 in R8D.",
+  "status": "observed",
+  "contributors": [
+    "codex"
+  ],
+  "evidence": [
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x5880b00",
+      "method": "reference",
+      "note": "REA inventory function start 0x5880b00. LLVM-disassembled call at RVA 0x5880b62 targets indexed memory helper RVA 0x1b7fb40. Argument and return behavior require review."
+    },
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x5880b00",
+      "method": "reference",
+      "note": "At RVA 0x5880b62, the immediate call setup moves RDI to RCX, sets R8D=0x4, and stores zero at [RDI+0x20]. The call target is RVA 0x1b7fb40."
+    }
+  ],
+  "related_ids": [
+    "xbox-mem-caller-1b7fb40"
+  ]
+}

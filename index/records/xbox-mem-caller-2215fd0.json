@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "xbox-mem-caller-2215fd0",
+  "kind": "candidate",
+  "title": "FUN_142215fd0 calls XMemTransferMemory",
+  "summary": "Static call sites in FUN_142215fd0: XMemTransferMemory at 0x221608e. On the transfer path, the code rounds a difference of two stack values up to a 0x200000 boundary and caps the value passed in RDX at 0x1000000. After the import call, a zero EAX reaches INT3 at RVA 0x2216097.",
+  "status": "in-progress",
+  "contributors": [
+    "codex"
+  ],
+  "evidence": [
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x2215fd0",
+      "method": "rea",
+      "note": "REA function start and PE unwind range 0x2215fd0–0x22160ad. LLVM verified XMemTransferMemory at 0x221608e, including the jumps from import thunks to their IAT slots."
+    }
+  ],
+  "related_ids": []
+}

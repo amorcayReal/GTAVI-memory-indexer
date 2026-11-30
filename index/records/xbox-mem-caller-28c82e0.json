@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "xbox-mem-caller-28c82e0",
+  "kind": "function",
+  "title": "FUN_1428c82e0 calls memory helper at 0x2215fd0",
+  "summary": "After an indirect call returns -1, a separate check may enable a helper call and a retry with the same visible arguments. The function returns the resulting value or -1.",
+  "status": "observed",
+  "contributors": [
+    "codex"
+  ],
+  "evidence": [
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x28c82e0",
+      "method": "reference",
+      "note": "REA inventory function start RVA 0x28c82e0. Direct E8 call at RVA 0x28c833f targets indexed memory helper RVA 0x2215fd0, verified against the local PE .text bytes."
+    },
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x28c82e0",
+      "method": "reference",
+      "note": "0x28c8325 compares RAX with -1. 0x28c833b tests a separate check result; the nonzero path calls the helper at 0x28c833f, then retries the indirect call at 0x28c8370. 0x28c8376 compares the second result with -1."
+    }
+  ],
+  "related_ids": [
+    "xbox-mem-caller-2215fd0"
+  ]
+}

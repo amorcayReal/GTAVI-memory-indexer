@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "xbox-mem-caller-2216940",
+  "kind": "function",
+  "title": "FUN_142216940 calls XMemMapPhysicalPages",
+  "summary": "Static call sites in FUN_142216940: XMemMapPhysicalPages at 0x2216a1d. The mapping call passes a count of one and stores a table entry in the buffer passed through R8. A null result reaches an INT3 instruction.",
+  "status": "observed",
+  "contributors": [
+    "codex"
+  ],
+  "evidence": [
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x2216940",
+      "method": "rea",
+      "note": "REA function start and PE unwind range 0x2216940–0x2216a5f. LLVM verified XMemMapPhysicalPages at 0x2216a1d, including the jumps from import thunks to their IAT slots."
+    },
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x2216940",
+      "method": "reference",
+      "note": "EDX is set to one at 0x22169f7. The table lookup at 0x2216a13 supplies the value written through R8 at 0x2216a1a, immediately before the mapping call. The branch at 0x2216a25 on the result tested at 0x2216a22 skips INT3 at 0x2216a27 only for nonzero RAX."
+    }
+  ],
+  "related_ids": []
+}

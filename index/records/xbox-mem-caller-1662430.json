@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "xbox-mem-caller-1662430",
+  "kind": "function",
+  "title": "FUN_141662430 calls memory helper at 0x2215fd0",
+  "summary": "The function retries an indirect call when its first result is null, provided a separate check returns nonzero. The retry path calls the indexed helper before repeating the indirect call.",
+  "status": "observed",
+  "contributors": [
+    "codex"
+  ],
+  "evidence": [
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x1662430",
+      "method": "reference",
+      "note": "REA inventory start 0x1662430; PE call at 0x1662470 reaches indexed helper 0x2215fd0. 0x166245a tests the first result; after a null result, 0x166246c tests AL from a separate call. 0x166246e skips the helper if AL is zero. 0x1662470 calls the helper, then 0x1662492 retries with the same visible argument setup."
+    }
+  ],
+  "related_ids": [
+    "xbox-mem-caller-2215fd0"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "xbox-mem-caller-23cf6a0",
+  "kind": "function",
+  "title": "FUN_1423cf6a0 calls memory helper at 0xb18ce0",
+  "summary": "The routine calls the indexed helper only when BL is nonzero.",
+  "status": "observed",
+  "contributors": [
+    "codex"
+  ],
+  "evidence": [
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x23cf6a0",
+      "method": "reference",
+      "note": "REA inventory function start 0x23cf6a0. LLVM-disassembled call at RVA 0x23cf786 targets indexed memory helper RVA 0xb18ce0. Argument and return behavior require review."
+    },
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x23cf6a0",
+      "method": "reference",
+      "note": "The test of BL and conditional jump before 0x23cf786 skip the call to RVA 0xb18ce0 for a zero BL value."
+    }
+  ],
+  "related_ids": [
+    "xbox-mem-caller-b18ce0"
+  ]
+}

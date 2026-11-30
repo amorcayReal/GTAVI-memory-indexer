@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "xbox-mem-caller-4e9b660",
+  "kind": "function",
+  "title": "FUN_144e9b660 calls memory helper at 0x2474500",
+  "summary": "The function returns its incoming ECX value. For a subset of negative values it calls the working set helper before returning the original value.",
+  "status": "observed",
+  "contributors": [
+    "codex"
+  ],
+  "evidence": [
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x4e9b660",
+      "method": "reference",
+      "note": "REA inventory function start 0x4e9b660; local PE call at 0x4e9b688 targets the indexed memory helper at 0x2474500. 0x4e9b667 selects the negative input path. 0x4e9b673-0x4e9b686 computes an index, bounds checks it against 0x1b, and tests a bit in mask 0x8000007. The call at 0x4e9b688 is made only on the selected bit path; 0x4e9b66b restores EAX from ESI for return."
+    }
+  ],
+  "related_ids": [
+    "xbox-mem-caller-2474500"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "victory-startup-breakpoint-4dcbc9d",
+  "kind": "observation",
+  "title": "VIctory startup breakpoint at RVA 0x4dcbc9d",
+  "summary": "Three isolated Series S runs stopped at the same buffer-length check before controllable gameplay and reported low host commit headroom. Later serial runs passed that stop, including one using initially empty VIctory cache and data directories. The commit headroom needed to pass the check remains unknown.",
+  "status": "observed",
+  "contributors": [
+    "codex"
+  ],
+  "evidence": [
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x4dcbc9d",
+      "method": "runtime",
+      "note": "Three isolation attempts (series-s relay0: delayed LateWait1, control LateWait0, fresh-data control LateWait0) each hit unhandled 0x80000003 at 0x4dcbc9d before gameplay or activation; available commit at pressure warning 1120/3887/2635 MiB respectively, correlation only. The compared values were 0x50 available and 0x6c0 requested in each trace."
+    },
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x4dcbc40",
+      "method": "rea",
+      "note": "REA identifies function start 0x4dcbc40; original PE unwind range ends at 0x4dcbca0; static disassembly confirms unsigned jump to INT3 when the 32-bit field at this+0x10 minus this+0x18 is below the requested length. Cause unconfirmed, no perf attribution."
+    },
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x4dcbc9d",
+      "method": "runtime",
+      "note": "2026-11-30 09:40 UTC Series S repeat used the same runner and Relay=0/LateWait=0 with copies of the prior control's post-run cache and data. Pre-launch commit headroom was about 44 GiB. The operator reported controllable gameplay. There was no logged hit at this RVA or host memory-pressure warning. The run log ends with title suspension."
+    },
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x4dcbc9d",
+      "method": "runtime",
+      "note": "2026-11-30 10:05 UTC repeat started with about 43.8 GiB commit headroom. It recorded sustained rendering and ended with title suspension. The log contains no hit at this RVA, host memory-pressure warning, or unhandled exception. Only pre-launch memory was captured in the supplied run directory."
+    },
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x4dcbc9d",
+      "method": "runtime",
+      "note": "2026-11-30 10:12 UTC Series S repeat with Relay=0/LateWait=0 and copied reference state. System-wide commit headroom was about 43.5 GiB just before launch and reached a sampled minimum of 9255 MiB during the run. No logged hit at this RVA, memory-pressure warning, or unhandled exception. Title suspension and exit code 0 recorded."
+    },
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x4dcbc9d",
+      "method": "runtime",
+      "note": "2026-11-30 10:18 UTC Series S repeat with copied reference data and an initially empty cache. The runner logged that it started an empty host pipeline library. System-wide commit headroom was 44461 MiB before launch and reached a sampled minimum of 7423 MiB. No logged hit at this RVA or host memory-pressure warning. Exit code 0."
+    },
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x4dcbc9d",
+      "method": "runtime",
+      "note": "2026-11-30 10:23 UTC Series S repeat started with empty VIctory cache and data directories per the launch procedure. The runner logged an empty host pipeline library. Commit headroom started at 47224 MiB and reached a sampled minimum of 11349 MiB. No logged hit at this RVA, memory-pressure warning, or unhandled exception. Exit code 0."
+    }
+  ],
+  "related_ids": []
+}

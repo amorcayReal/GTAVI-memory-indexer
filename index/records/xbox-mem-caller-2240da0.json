@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "xbox-mem-caller-2240da0",
+  "kind": "candidate",
+  "title": "FUN_142240da0 calls memory helper at 0x22163d0",
+  "summary": "Direct call at RVA 0x2241168 reaches the indexed memory helper at RVA 0x22163d0. Argument and control-flow analysis pending.",
+  "status": "pending",
+  "contributors": [
+    "codex"
+  ],
+  "evidence": [
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x2240da0",
+      "method": "reference",
+      "note": "REA inventory function start RVA 0x2240da0. Direct E8 call at RVA 0x2241168 targets indexed memory helper RVA 0x22163d0, verified against the local PE .text bytes."
+    }
+  ],
+  "related_ids": [
+    "xbox-mem-caller-22163d0"
+  ]
+}

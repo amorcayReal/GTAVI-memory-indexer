@@ -1,0 +1,46 @@
+# Local working directories
+/.local/
+/.local-run/
+/private/
+/inputs/
+/exports/
+
+# Local agent task state
+.local_agent_tasks.json
+
+# Environment / secrets
+.env
+.env.*
+*.env
+.envrc
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.egg-info/
+.eggs/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+.conda/
+
+# SQLite databases and sidecars
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+
+# Keep index/records JSON versionable
+!index/*.json
+!records/*.json

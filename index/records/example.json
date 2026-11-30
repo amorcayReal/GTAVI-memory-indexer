@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "example",
+  "kind": "hypothesis",
+  "title": "Synthetic GPU mapping example",
+  "summary": "Synthetic illustrative hypothesis describing a GPU memory mapping; entirely synthetic and not based on real data.",
+  "status": "hypothesis",
+  "contributors": ["example-contributor"],
+  "evidence": [
+    {
+      "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "rva": "0x1000",
+      "method": "rea",
+      "note": "Illustrative only; synthetic placeholder evidence."
+    }
+  ],
+  "related_ids": []
+}

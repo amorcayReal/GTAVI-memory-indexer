@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "xbox-mem-caller-2216390",
+  "kind": "function",
+  "title": "FUN_142216390 calls XMemVirtualAlloc",
+  "summary": "The wrapper passes its incoming RCX as RDX to XMemVirtualAlloc, with RCX=0, R8D=0x20402000, R9D=0x21 and a stack argument of 4. A zero RAX result reaches INT3.",
+  "status": "observed",
+  "contributors": [
+    "codex"
+  ],
+  "evidence": [
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x2216390",
+      "method": "reference",
+      "note": "REA inventory identifies function start RVA 0x2216390. A direct E8 call at RVA 0x22163ad targets the XMemVirtualAlloc import thunk, checked against the local PE .text bytes."
+    },
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x2216390",
+      "method": "reference",
+      "note": "At 0x2216394-0x22163a5 the registers and stack argument are set before the import call at 0x22163ad. The test at 0x22163b2 and branch at 0x22163b5 bypass INT3 at 0x22163b7 for nonzero RAX."
+    }
+  ],
+  "related_ids": []
+}

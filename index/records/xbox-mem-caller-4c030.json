@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "xbox-mem-caller-4c030",
+  "kind": "function",
+  "title": "FUN_14004c030 calls memory helper at 0x2216940",
+  "summary": "The routine steps through a range in 0x10000 increments. On a zero counter value it calls the mapping helper and, if that call returns zero, calls a separate helper and retries the mapping once. A second zero result reaches INT3.",
+  "status": "observed",
+  "contributors": [
+    "codex"
+  ],
+  "evidence": [
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x4c030",
+      "method": "reference",
+      "note": "REA inventory function start RVA 0x4c030. Direct E8 call at RVA 0x4c0ad targets indexed memory helper RVA 0x2216940, verified against the local PE .text bytes."
+    },
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x4c030",
+      "method": "reference",
+      "note": "At 0x4c06b the code atomically increments a 16-bit counter. A zero prior value reaches the call at 0x4c0ad. 0x4c0b2 tests AL, 0x4c0b6 calls another helper on zero, and 0x4c0c1 retries the same mapping helper. 0x4c0c6 tests AL and falls into INT3 at 0x4c0ca on zero."
+    }
+  ],
+  "related_ids": [
+    "xbox-mem-caller-2216940"
+  ]
+}

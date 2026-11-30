@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "xbox-mem-caller-1e1cf60",
+  "kind": "candidate",
+  "title": "FUN_141e1cf60 calls D3D12ConfigureVirtualMemoryX",
+  "summary": "Static call sites in FUN_141e1cf60: D3D12ConfigureVirtualMemoryX at 0x1e1cfe0. Before the call, RCX points to a zero-initialized stack buffer with a computed value at offset 4. The signed test at RVA 0x1e1cfe5 routes a negative EAX to INT3 at 0x1e1cfe9.",
+  "status": "in-progress",
+  "contributors": [
+    "codex"
+  ],
+  "evidence": [
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x1e1cf60",
+      "method": "rea",
+      "note": "REA function start and PE unwind range 0x1e1cf60–0x1e1d5ed. LLVM verified D3D12ConfigureVirtualMemoryX at 0x1e1cfe0, including the jumps from import thunks to their IAT slots."
+    }
+  ],
+  "related_ids": []
+}

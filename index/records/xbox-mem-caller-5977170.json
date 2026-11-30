@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "xbox-mem-caller-5977170",
+  "kind": "function",
+  "title": "FUN_145977170 calls memory helper at 0x4c030",
+  "summary": "This routine passes RBX in RCX and RDI in RDX to the indexed mapping helper, then jumps back to an earlier block.",
+  "status": "observed",
+  "contributors": [
+    "codex"
+  ],
+  "evidence": [
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x5977170",
+      "method": "reference",
+      "note": "REA inventory function start 0x5977170. LLVM-disassembled call at RVA 0x59771e1 targets indexed memory helper RVA 0x4c030. Argument and return behavior require review."
+    },
+    {
+      "artifact_sha256": "e95020b2fa4a721db3df59fdecf75621730ac559d8835252f6c3b658d5a08993",
+      "rva": "0x5977170",
+      "method": "reference",
+      "note": "0x59771db and 0x59771de set RCX and RDX immediately before the call at 0x59771e1. 0x59771e6 jumps back to 0x597719d."
+    }
+  ],
+  "related_ids": [
+    "xbox-mem-caller-4c030"
+  ]
+}
