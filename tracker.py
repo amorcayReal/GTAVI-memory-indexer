@@ -19,10 +19,14 @@ def read_inventory(path):
             raise ValueError(f"{path}: {name} must be an envelope object")
         env = env.get("result", env) if "result" in env else env
         subject = env.get("subject") if isinstance(env, dict) else None
-        subject_digest = subject.get("digest") if isinstance(subject, dict) else None
-        digest = subject_digest.get("sha256") if isinstance(subject_digest, dict) else None
+        digest = None
+        if isinstance(subject, dict):
+            if isinstance(subject.get("digest"), dict):
+                digest = subject["digest"].get("sha256")
+            elif isinstance(subject.get("identity"), dict):
+                digest = subject["identity"].get("sha256")
         if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
-            raise ValueError(f"{path}: {name} subject.digest.sha256 must be lowercase 64 hex")
+            raise ValueError(f"{path}: {name} subject digest sha256 must be lowercase 64 hex")
         if env.get("operation") != name:
             raise ValueError(f"{path}: {name} operation must be {name}")
         return digest, env.get("normalized_result")
